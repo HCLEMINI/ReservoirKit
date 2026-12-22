@@ -1,0 +1,36 @@
+[package]
+name = "reservoirkit"
+version = "1.0.0"
+edition = "2021"
+description = "ReservoirKit - 油藏工程计算器 (Rust + windui)"
+license = "MIT"
+repository = "https://github.com/HCLEMINI/ReservoirKit"
+build = "build.rs"
+
+[[bin]]
+name = "ReservoirKit"
+path = "src/main.rs"
+
+[dependencies]
+# windui 0.40.0（vendored，低内存补丁：单缓冲 + UI 缩放封顶 125% + 运行时缩放覆盖 + 文本输入整窗重绘）
+# svg 特性：核心公式 SVG 按实际 DPI 矢量光栅化（LaTeX → SVG 见 scripts/build_formula_svgs.py）
+windui = { path = "vendor/windui", default-features = false, features = ["i18n", "svg"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
